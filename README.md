@@ -12,7 +12,7 @@
 <!-- badges.specs.end -->
 
 
-**This Magento 2 module is an add-on package for the country `Ca`.
+This Magento 2 module is an add-on package for the country Canada (`CA`).
 
 ## Installation
 Install this package via composer:
