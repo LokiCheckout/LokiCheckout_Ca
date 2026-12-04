@@ -52,7 +52,11 @@
     ],
     "components": [],
     "config": [],
-    "tests": [],
+    "tests": {
+        "unit": 0,
+        "integration": 8,
+        "functional": 0
+    },
     "phpcs_severity": "1",
     "phpstan_level": "9"
 }
