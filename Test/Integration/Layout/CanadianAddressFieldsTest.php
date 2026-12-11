@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LokiCheckout\Ca\Test\Integration\Layout;
 
+use DOMDocument;
+use DOMElement;
 use Loki\Components\Util\Controller\LayoutLoader;
 use LokiCheckout\Core\Config\Config;
 use LokiCheckout\Core\ViewModel\CheckoutState;
@@ -56,6 +58,48 @@ class CanadianAddressFieldsTest extends TestCase
         $this->assertCanadianFields($layout, 'shipping');
         $this->assertNotCanadianFields($layout, 'billing');
         $this->assertGrids($layout, 'shipping', 'billing');
+    }
+
+    #[ConfigFixture('loki_checkout/general/theme', 'default', 'store', 'default')]
+    public function testCanadianPostcodeAttributesAreRenderedEscaped(): void
+    {
+        $layout = $this->getLayout('CA', 'CA');
+
+        foreach (['shipping', 'billing'] as $addressType) {
+            $postcode = $this->getBlock($layout, $addressType, 'postcode');
+            $input = $this->getPostcodeInput($postcode->toHtml(), $addressType);
+            $this->assertSame('A1A 1A1', $input->getAttribute('placeholder'));
+            $this->assertSame('a9a 9a9', $input->getAttribute('x-mask'));
+
+            $maliciousPlaceholder = '"><script>alert(1)</script>';
+            $maliciousMask = '" onfocus="alert(1)';
+            $maliciousLabel = '<img src=x onerror=alert(1)>';
+            $postcode->setPlaceholder($maliciousPlaceholder);
+            $postcode->setFieldAttributes(['x-mask' => $maliciousMask]);
+            $postcode->setFieldLabel($maliciousLabel);
+            $html = $postcode->toHtml();
+
+            $input = $this->getPostcodeInput($html, $addressType);
+            $this->assertSame($maliciousPlaceholder, $input->getAttribute('placeholder'));
+            $this->assertSame($maliciousMask, $input->getAttribute('x-mask'));
+            $this->assertFalse($input->hasAttribute('onfocus'));
+            $this->assertStringNotContainsString('<script>', $html);
+            $this->assertStringNotContainsString($maliciousLabel, $html);
+        }
+    }
+
+    private function getPostcodeInput(string $html, string $addressType): DOMElement
+    {
+        $document = new DOMDocument();
+        $previousUseInternalErrors = libxml_use_internal_errors(true);
+        $document->loadHTML('<?xml encoding="UTF-8">' . $html);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previousUseInternalErrors);
+
+        $input = $document->getElementById('loki-checkout-' . $addressType . '-address-postcode-field');
+        $this->assertInstanceOf(DOMElement::class, $input);
+
+        return $input;
     }
 
     private function assertCanadianFields(LayoutInterface $layout, string $addressType): void
