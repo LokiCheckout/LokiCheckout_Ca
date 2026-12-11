@@ -3,6 +3,7 @@
     <module name="LokiCheckout_Ca">
         <sequence>
             <module name="LokiCheckout_Core"/>
+            <module name="Loki_Components"/>
         </sequence>
     </module>
 </config>

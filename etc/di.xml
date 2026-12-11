@@ -7,4 +7,12 @@
             </argument>
         </arguments>
     </type>
+
+    <type name="Loki\Components\Validator\ValidatorRegistry">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="ca_postcode" xsi:type="object">LokiCheckout\Ca\Validator\CanadianPostcodeValidator</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<components xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Loki_Components:etc/loki_components.xsd">
+    <component name="loki-checkout.shipping.address.postcode">
+        <validator name="ca_postcode"/>
+    </component>
+
+    <component name="loki-checkout.billing.address.postcode">
+        <validator name="ca_postcode"/>
+    </component>
+</components>

@@ -35,6 +35,11 @@ class TranslationTest extends TestCase
             ['fr_CA', 'Address', 'Adresse'],
             ['fr_CA', 'Apartment, suite, etc (optional)', 'Appartement, bureau, etc. (facultatif)'],
             ['fr_CA', 'Postal code', 'Code postal'],
+            [
+                'fr_CA',
+                'Please enter a valid Canadian postal code, like A1A 1A1',
+                'Veuillez saisir un code postal canadien valide, par exemple A1A 1A1',
+            ],
         ];
     }
 }
